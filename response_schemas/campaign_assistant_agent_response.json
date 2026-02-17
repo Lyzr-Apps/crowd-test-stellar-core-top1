@@ -1,0 +1,38 @@
+{
+  "agent_name": "Campaign Assistant Agent",
+  "agent_id": "69945d7abb550b954ad54b23",
+  "description": "Structures product testing campaign details from creator input \u2014 generates compelling product descriptions, organizes funding tiers, and produces a complete campaign brief",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "campaign_name": "string",
+    "category": "string",
+    "product_description": "string",
+    "testing_goals": "string",
+    "funding_tiers": [
+      {
+        "tier_name": "string",
+        "amount": "string",
+        "perks": "string"
+      }
+    ],
+    "campaign_summary": "string",
+    "estimated_timeline": "string"
+  },
+  "example_response": {
+    "campaign_name": "sample string",
+    "category": "sample string",
+    "product_description": "sample string",
+    "testing_goals": "sample string",
+    "funding_tiers": [
+      {
+        "tier_name": "sample string",
+        "amount": "sample string",
+        "perks": "sample string"
+      }
+    ],
+    "campaign_summary": "sample string",
+    "estimated_timeline": "sample string"
+  }
+}

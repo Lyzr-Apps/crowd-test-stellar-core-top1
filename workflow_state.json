@@ -1,0 +1,125 @@
+{
+  "agents": [
+    {
+      "agent_id": "69945d7abb550b954ad54b23",
+      "name": "Campaign Assistant Agent",
+      "description": "Structures product testing campaign details from creator input — generates compelling product descriptions, organizes funding tiers, and produces a complete campaign brief",
+      "provider_id": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "agent_type": "json",
+      "accessor": "result",
+      "has_tools": false,
+      "has_image_output": false,
+      "has_voice": false,
+      "has_file_output": false,
+      "response_schema": {
+        "campaign_name": "string",
+        "category": "string",
+        "product_description": "string",
+        "testing_goals": "string",
+        "funding_tiers": [
+          {
+            "tier_name": "string",
+            "amount": "string",
+            "perks": "string"
+          }
+        ],
+        "campaign_summary": "string",
+        "estimated_timeline": "string"
+      }
+    },
+    {
+      "agent_id": "69945d8ea75c88db15e61209",
+      "name": "Notification Composer Agent",
+      "description": "Drafts personalized notification emails for potential testers about a new product testing opportunity and sends them via Gmail to the provided email list",
+      "provider_id": "Anthropic",
+      "model": "claude-sonnet-4-5",
+      "temperature": 0.5,
+      "top_p": 0.9,
+      "agent_type": "json",
+      "accessor": "result",
+      "has_tools": true,
+      "tools": ["GMAIL_SEND_EMAIL"],
+      "has_image_output": false,
+      "has_voice": false,
+      "has_file_output": false,
+      "response_schema": {
+        "email_subject": "string",
+        "email_body_preview": "string",
+        "total_recipients": "string",
+        "emails_sent": "string",
+        "failures": "string",
+        "status": "string"
+      }
+    },
+    {
+      "agent_id": "69945d7b5fb97931995d60bf",
+      "name": "Funding Advisor Agent",
+      "description": "Conversational agent that answers tester questions about the product, explains funding tiers, and recommends appropriate contribution levels based on tester interest",
+      "provider_id": "Google",
+      "model": "gemini-2.5-pro",
+      "temperature": 0.4,
+      "top_p": 0.9,
+      "agent_type": "json",
+      "accessor": "result",
+      "has_tools": false,
+      "has_image_output": false,
+      "has_voice": false,
+      "has_file_output": false,
+      "response_schema": {
+        "message": "string",
+        "recommended_tier": "string",
+        "additional_info": "string"
+      }
+    },
+    {
+      "agent_id": "69945d7bbb550b954ad54b25",
+      "name": "Feedback Analyzer Agent",
+      "description": "Processes tester feedback submissions, extracts key themes, performs sentiment analysis, and generates a structured insights summary for the campaign creator",
+      "provider_id": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1.0,
+      "agent_type": "json",
+      "accessor": "result",
+      "has_tools": false,
+      "has_image_output": false,
+      "has_voice": false,
+      "has_file_output": false,
+      "response_schema": {
+        "overall_sentiment": "string",
+        "sentiment_score": "string",
+        "average_rating": "string",
+        "total_reviews_analyzed": "string",
+        "key_themes": [
+          {
+            "theme": "string",
+            "mentions": "string",
+            "sentiment": "string"
+          }
+        ],
+        "top_positives": ["string"],
+        "top_negatives": ["string"],
+        "executive_summary": "string",
+        "recommendations": ["string"]
+      }
+    }
+  ],
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "User Input", "nodeCategory": "input"},
+      {"id": "campaign_assistant", "type": "Agent", "label": "Campaign Assistant Agent", "nodeCategory": "agent"},
+      {"id": "notification_composer", "type": "Agent", "label": "Notification Composer Agent", "nodeCategory": "agent"},
+      {"id": "funding_advisor", "type": "Agent", "label": "Funding Advisor Agent", "nodeCategory": "agent"},
+      {"id": "feedback_analyzer", "type": "Agent", "label": "Feedback Analyzer Agent", "nodeCategory": "agent"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "campaign_assistant"},
+      {"source": "input_node", "target": "notification_composer"},
+      {"source": "input_node", "target": "funding_advisor"},
+      {"source": "input_node", "target": "feedback_analyzer"}
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "agent_name": "Notification Composer Agent",
+  "agent_id": "69945d8ea75c88db15e61209",
+  "description": "Drafts personalized notification emails for potential testers about a new product testing opportunity and sends them via Gmail to the provided email list",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "email_subject": "string",
+    "email_body_preview": "string",
+    "total_recipients": "string",
+    "emails_sent": "string",
+    "failures": "string",
+    "status": "string"
+  },
+  "example_response": {
+    "email_subject": "sample string",
+    "email_body_preview": "sample string",
+    "total_recipients": "sample string",
+    "emails_sent": "sample string",
+    "failures": "sample string",
+    "status": "sample string"
+  }
+}

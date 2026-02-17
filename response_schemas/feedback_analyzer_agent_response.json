@@ -1,0 +1,54 @@
+{
+  "agent_name": "Feedback Analyzer Agent",
+  "agent_id": "69945d7bbb550b954ad54b25",
+  "description": "Processes tester feedback submissions, extracts key themes, performs sentiment analysis, and generates a structured insights summary for the campaign creator",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "overall_sentiment": "string",
+    "sentiment_score": "string",
+    "average_rating": "string",
+    "total_reviews_analyzed": "string",
+    "key_themes": [
+      {
+        "theme": "string",
+        "mentions": "string",
+        "sentiment": "string"
+      }
+    ],
+    "top_positives": [
+      "string"
+    ],
+    "top_negatives": [
+      "string"
+    ],
+    "executive_summary": "string",
+    "recommendations": [
+      "string"
+    ]
+  },
+  "example_response": {
+    "overall_sentiment": "sample string",
+    "sentiment_score": "sample string",
+    "average_rating": "sample string",
+    "total_reviews_analyzed": "sample string",
+    "key_themes": [
+      {
+        "theme": "sample string",
+        "mentions": "sample string",
+        "sentiment": "sample string"
+      }
+    ],
+    "top_positives": [
+      "sample string"
+    ],
+    "top_negatives": [
+      "sample string"
+    ],
+    "executive_summary": "sample string",
+    "recommendations": [
+      "sample string"
+    ]
+  }
+}

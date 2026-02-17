@@ -1,0 +1,18 @@
+{
+  "agent_name": "Funding Advisor Agent",
+  "agent_id": "69945d7b5fb97931995d60bf",
+  "description": "Conversational agent that answers tester questions about the product, explains funding tiers, and recommends appropriate contribution levels based on tester interest",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "message": "string",
+    "recommended_tier": "string",
+    "additional_info": "string"
+  },
+  "example_response": {
+    "message": "sample string",
+    "recommended_tier": "sample string",
+    "additional_info": "sample string"
+  }
+}
